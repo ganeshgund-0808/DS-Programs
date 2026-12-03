@@ -1,0 +1,62 @@
+#include "Graph.h"
+
+int main() {
+    string name[5] = {
+        "Warehouse", "Delivery_A", "Delivery_B",
+        "Delivery_C", "Delivery_D"
+    };
+
+    Graph g(5);
+
+    g.addRoad(0, 1, 4);
+    g.addRoad(0, 2, 2);
+    g.addRoad(1, 2, 1);
+    g.addRoad(1, 3, 5);
+    g.addRoad(2, 3, 8);
+    g.addRoad(2, 4, 10);
+    g.addRoad(3, 4, 2);
+
+    int ch, start, end;
+
+    do {
+        cout << "\n1.Show Delivery Locations";
+        cout << "\n2.BFS";
+        cout << "\n3.DFS";
+        cout << "\n4.Shortest Delivery Route";
+        cout << "\n5.Minimum Cost Network";
+        cout << "\n0.Exit";
+        cout << "\nChoice: ";
+        cin >> ch;
+
+        if (ch == 1) {
+            g.showLocations(name);
+        }
+        else if (ch == 2) {
+            cout << "Enter warehouse/location number: ";
+            cin >> start;
+
+            g.BFS(start, name);
+        }
+        else if (ch == 3) {
+            int visited[5] = {0};
+
+            cout << "Enter starting location number: ";
+            cin >> start;
+
+            cout << "DFS: ";
+            g.DFS(start, visited, name);
+        }
+        else if (ch == 4) {
+            cout << "Enter source and destination: ";
+            cin >> start >> end;
+
+            g.Dijkstra(start, end, name);
+        }
+        else if (ch == 5) {
+            g.Prim();
+        }
+
+    } while (ch != 0);
+
+    return 0;
+}
