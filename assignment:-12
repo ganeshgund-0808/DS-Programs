@@ -1,0 +1,103 @@
+#include <iostream>
+using namespace std;
+
+struct Product {
+    int id, quantity;
+    Product *left, *right;
+
+    Product(int i, int q) {
+        id = i;
+        quantity = q;
+        left = right = NULL;
+    }
+};
+
+Product* insert(Product* root, int id, int q) {
+    if (root == NULL)
+        return new Product(id, q);
+
+    if (id < root->id)
+        root->left = insert(root->left, id, q);
+    else if (id > root->id)
+        root->right = insert(root->right, id, q);
+    else
+        root->quantity = q;
+
+    return root;
+}
+
+Product* search(Product* root, int id) {
+    if (root == NULL || root->id == id)
+        return root;
+
+    if (id < root->id)
+        return search(root->left, id);
+
+    return search(root->right, id);
+}
+
+void display(Product* root) {
+    if (root == NULL)
+        return;
+
+    display(root->left);
+
+    cout << "ID: " << root->id
+         << " Quantity: " << root->quantity << endl;
+
+    display(root->right);
+}
+
+void lowStock(Product* root) {
+    if (root == NULL)
+        return;
+
+    lowStock(root->left);
+
+    if (root->quantity < 10)
+        cout << root->id << " needs restocking\n";
+
+    lowStock(root->right);
+}
+
+int main() {
+    Product* root = NULL;
+    int ch, id, q;
+
+    do {
+        cout << "\n1.Add Product";
+        cout << "\n2.Search Product";
+        cout << "\n3.Display Inventory";
+        cout << "\n4.Low Stock Report";
+        cout << "\n0.Exit";
+        cout << "\nChoice: ";
+        cin >> ch;
+
+        if (ch == 1) {
+            cout << "Enter product ID and quantity: ";
+            cin >> id >> q;
+
+            root = insert(root, id, q);
+        }
+        else if (ch == 2) {
+            cout << "Enter product ID: ";
+            cin >> id;
+
+            Product* p = search(root, id);
+
+            if (p != NULL)
+                cout << "Quantity: " << p->quantity << endl;
+            else
+                cout << "Product not found\n";
+        }
+        else if (ch == 3) {
+            display(root);
+        }
+        else if (ch == 4) {
+            lowStock(root);
+        }
+
+    } while (ch != 0);
+
+    return 0;
+}
