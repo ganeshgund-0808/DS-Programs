@@ -1,0 +1,103 @@
+#include <iostream>
+#include <queue>
+using namespace std;
+
+struct Candidate {
+    int id, marks;
+    Candidate *left, *right;
+
+    Candidate(int i, int m) {
+        id = i;
+        marks = m;
+        left = right = NULL;
+    }
+};
+
+Candidate* insert(Candidate* root, int id, int marks) {
+    if (root == NULL)
+        return new Candidate(id, marks);
+
+    if (id < root->id)
+        root->left = insert(root->left, id, marks);
+    else if (id > root->id)
+        root->right = insert(root->right, id, marks);
+
+    return root;
+}
+
+Candidate* search(Candidate* root, int id) {
+    if (root == NULL || root->id == id)
+        return root;
+
+    if (id < root->id)
+        return search(root->left, id);
+
+    return search(root->right, id);
+}
+
+void inorder(Candidate* root) {
+    if (root == NULL)
+        return;
+
+    inorder(root->left);
+    cout << "ID: " << root->id
+         << " Marks: " << root->marks << endl;
+    inorder(root->right);
+}
+
+void ranking(Candidate* root) {
+    if (root == NULL)
+        return;
+
+    ranking(root->left);
+
+    if (root->marks >= 70)
+        cout << root->id << " Selected\n";
+    else
+        cout << root->id << " Not Selected\n";
+
+    ranking(root->right);
+}
+
+int main() {
+    Candidate* root = NULL;
+    int ch, id, marks;
+
+    do {
+        cout << "\n1.Add Candidate";
+        cout << "\n2.Search Candidate";
+        cout << "\n3.Display Candidates";
+        cout << "\n4.Candidate Ranking";
+        cout << "\n0.Exit";
+        cout << "\nChoice: ";
+        cin >> ch;
+
+        if (ch == 1) {
+            cout << "Enter ID and marks: ";
+            cin >> id >> marks;
+
+            root = insert(root, id, marks);
+        }
+        else if (ch == 2) {
+            cout << "Enter candidate ID: ";
+            cin >> id;
+
+            Candidate* p = search(root, id);
+
+            if (p != NULL)
+                cout << "Candidate found. Marks = "
+                     << p->marks << endl;
+            else
+                cout << "Candidate not found\n";
+        }
+        else if (ch == 3) {
+            inorder(root);
+        }
+        else if (ch == 4) {
+            ranking(root);
+        }
+
+    } while (ch != 0);
+
+    return 0;
+}
